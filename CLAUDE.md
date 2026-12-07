@@ -15,6 +15,8 @@ Two independent npm projects. There is no shared package and no workspace, so ru
 - Minimal code. Don't add a library for something a few lines can do. Ask before adding anything heavy (native modules, big dependencies, new infrastructure).
 - Check current library docs with Context7 before writing library code; versions here are newer than training data.
 - Validation rules exist in both `api` and `app`. Change them in both places and keep each side's tests passing.
+- App text the user sees goes in `app/src/copy.ts`, never inline in screens (ready for more languages).
+- App screens must work with large phone font sizes: use the `Text` from `app/src/ui.tsx` (font scale capped at 1.5x), no fixed line heights, forms inside a ScrollView, labels that can shrink.
 - Never store or log a full card number or CVV. Store only brand, last 4 and expiry; mask check account numbers to the last 4.
 - Git: one branch and PR per feature into `main`; the user reviews and merges on GitHub. Never push to `main` directly.
 - Keep a running list of possible improvements to report at the end, instead of building extras.
