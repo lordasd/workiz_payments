@@ -1,19 +1,11 @@
 import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
-import {
-  ActivityIndicator,
-  KeyboardAvoidingView,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  TextInput,
-  View,
-} from 'react-native';
+import { KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { ApiError } from '@/api';
 import { useAuth } from '@/auth';
 import { copy } from '@/copy';
-import { colors, fonts } from '@/theme';
-import { MAX_FONT_SCALE, Text } from '@/ui';
+import { colors } from '@/theme';
+import { Button, Field, Input, Text } from '@/ui';
 
 const DEMO = { email: 'tech@workiz.com', password: 'Workiz123!' };
 
@@ -56,26 +48,22 @@ export default function Login() {
         </Text>
 
         <Field label={copy.login.email} error={errors.email}>
-          <TextInput
-            style={styles.input}
-            maxFontSizeMultiplier={MAX_FONT_SCALE}
+          <Input
+            invalid={!!errors.email}
             value={email}
             onChangeText={setEmail}
             placeholder={copy.login.emailPlaceholder}
-            placeholderTextColor={colors.muted}
             autoCapitalize="none"
             autoComplete="email"
             keyboardType="email-address"
           />
         </Field>
         <Field label={copy.login.password} error={errors.password}>
-          <TextInput
-            style={styles.input}
-            maxFontSizeMultiplier={MAX_FONT_SCALE}
+          <Input
+            invalid={!!errors.password}
             value={password}
             onChangeText={setPassword}
             placeholder={copy.login.password}
-            placeholderTextColor={colors.muted}
             secureTextEntry
             onSubmitEditing={submit}
           />
@@ -83,30 +71,16 @@ export default function Login() {
 
         {errors.form && <Text style={styles.formError}>{errors.form}</Text>}
 
-        <Pressable style={[styles.button, busy && { opacity: 0.6 }]} onPress={submit} disabled={busy}>
-          {busy ? <ActivityIndicator color={colors.text} /> : <Text weight="semibold">{copy.login.submit}</Text>}
-        </Pressable>
+        <Button title={copy.login.submit} onPress={submit} busy={busy} />
 
         <Pressable onPress={() => (setEmail(DEMO.email), setPassword(DEMO.password))}>
           <Text style={styles.demo}>
             {copy.login.demo(DEMO.email, DEMO.password)}
-            <Text style={{ color: colors.blue }}>{copy.login.tapToFill}</Text>
+            <Text style={styles.link}>{copy.login.tapToFill}</Text>
           </Text>
         </Pressable>
       </ScrollView>
     </KeyboardAvoidingView>
-  );
-}
-
-function Field({ label, error, children }: { label: string; error?: string; children: React.ReactNode }) {
-  return (
-    <View style={styles.field}>
-      <Text weight="medium" style={styles.label}>
-        {label}
-      </Text>
-      {children}
-      {error && <Text style={styles.error}>{error}</Text>}
-    </View>
   );
 }
 
@@ -136,31 +110,12 @@ const styles = StyleSheet.create({
     marginTop: 14,
     marginBottom: 40,
   },
-  field: { marginBottom: 16 },
-  label: { marginBottom: 6 },
-  input: {
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: 8,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-    fontFamily: fonts.regular,
-    fontSize: 16,
-    color: colors.text,
-  },
-  error: { color: colors.red, fontSize: 13, marginTop: 4 },
   formError: { color: colors.red, textAlign: 'center', marginBottom: 12 },
-  button: {
-    backgroundColor: colors.yellow,
-    borderRadius: 8,
-    paddingVertical: 14,
-    alignItems: 'center',
-    marginTop: 8,
-  },
   demo: {
     color: colors.muted,
     fontSize: 12,
     textAlign: 'center',
     marginTop: 20,
   },
+  link: { color: colors.blue },
 });

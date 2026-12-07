@@ -15,8 +15,8 @@ export class LatencyInterceptor implements NestInterceptor {
 }
 
 /** Fails about 5% of the time with a 503, like a flaky payment processor. */
-export function maybeFail(stage: 'before saving' | 'after saving') {
+export function maybeFail() {
   if (enabled() && Math.random() < 0.05) {
-    throw new ServiceUnavailableException(`Payment processor unavailable (${stage}), please retry`);
+    throw new ServiceUnavailableException('Payment processor unavailable, please retry');
   }
 }

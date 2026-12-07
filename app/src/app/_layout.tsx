@@ -42,17 +42,7 @@ function RootNavigator({ fontsReady }: { fontsReady: boolean }) {
     <Stack screenOptions={{ headerShown: false }}>
       <Stack.Protected guard={!!user}>
         <Stack.Screen name="(tabs)" />
-        <Stack.Screen
-          name="add-payment"
-          options={{
-            presentation: 'modal',
-            headerShown: true,
-            title: copy.addPayment.title,
-            headerStyle: { backgroundColor: colors.header },
-            headerTintColor: colors.yellow,
-            headerTitleStyle: { fontFamily: fonts.semibold },
-          }}
-        />
+        <Stack.Screen name="add-payment" options={{ presentation: 'modal' }} />
       </Stack.Protected>
       <Stack.Protected guard={!user}>
         <Stack.Screen name="login" />

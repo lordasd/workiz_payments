@@ -27,7 +27,7 @@ export default function TabsLayout() {
     ]);
 
   return (
-    <View style={{ flex: 1 }}>
+    <View style={styles.screen}>
       <StatusBar style="light" />
       <Tabs
         screenOptions={{
@@ -39,7 +39,7 @@ export default function TabsLayout() {
           headerTitleAllowFontScaling: false,
           tabBarAllowFontScaling: false,
           headerRight: () => (
-            <Pressable onPress={confirmLogout} hitSlop={12} style={{ marginRight: 16 }}>
+            <Pressable onPress={confirmLogout} hitSlop={12} style={styles.logout}>
               <Ionicons name="log-out-outline" size={24} color={colors.yellow} />
             </Pressable>
           ),
@@ -94,4 +94,6 @@ const styles = StyleSheet.create({
     shadowRadius: 6,
     shadowOffset: { width: 0, height: 3 },
   },
+  screen: { flex: 1 },
+  logout: { marginRight: 16 },
 });

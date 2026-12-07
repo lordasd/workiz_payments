@@ -9,7 +9,7 @@ export default function Reports() {
   return (
     <View style={styles.screen}>
       <Ionicons name="bar-chart-outline" size={48} color={colors.muted} />
-      <Text weight="semibold" style={{ fontSize: 18 }}>
+      <Text weight="semibold" style={styles.title}>
         {copy.reports.comingSoon}
       </Text>
     </View>
@@ -18,4 +18,5 @@ export default function Reports() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.bg, alignItems: 'center', justifyContent: 'center', gap: 8 },
+  title: { fontSize: 18 },
 });
