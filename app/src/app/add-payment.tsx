@@ -1,6 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
+import { copy } from '@/copy';
 import { colors } from '@/theme';
 import { Text } from '@/ui';
 
@@ -10,10 +11,10 @@ export default function AddPayment() {
     <View style={styles.screen}>
       <Ionicons name="card-outline" size={48} color={colors.muted} />
       <Text weight="semibold" style={{ fontSize: 18 }}>
-        Add payment is coming soon
+        {copy.addPayment.comingSoon}
       </Text>
       <Pressable style={styles.button} onPress={() => router.back()}>
-        <Text weight="semibold">Close</Text>
+        <Text weight="semibold">{copy.common.close}</Text>
       </Pressable>
     </View>
   );

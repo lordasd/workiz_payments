@@ -4,6 +4,7 @@ import { useCallback, useState } from 'react';
 import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { api, ApiError, type Stats } from '@/api';
 import { useAuth } from '@/auth';
+import { copy } from '@/copy';
 import { money, time, timeZone, weekday } from '@/format';
 import { card, colors } from '@/theme';
 import { PaymentRow, Text } from '@/ui';
@@ -47,11 +48,11 @@ export default function Home() {
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} />}>
       <View style={styles.band}>
         <Text style={styles.greeting}>
-          Hey{' '}
+          {copy.home.greetingBefore}
           <Text weight="bold" style={styles.greeting}>
             {name}
           </Text>
-          , here are your payments
+          {copy.home.greetingAfter}
         </Text>
       </View>
 
@@ -64,49 +65,56 @@ export default function Home() {
           <View style={[styles.card, styles.overlap]}>
             <View style={styles.cardHeader}>
               <Text weight="semibold" style={styles.cardTitle}>
-                Today
+                {copy.home.today}
               </Text>
               <Pressable onPress={refresh} style={styles.updated} hitSlop={8}>
                 <Text style={styles.muted} numberOfLines={1}>
-                  Updated {updatedAt && time(updatedAt)}
+                  {copy.home.updated(updatedAt ? time(updatedAt) : '')}
                 </Text>
                 <Ionicons name="refresh" size={16} color={colors.muted} />
               </Pressable>
             </View>
-            <Text style={styles.muted}>Collected</Text>
+            <Text style={styles.muted}>{copy.home.collected}</Text>
             <Text weight="bold" style={styles.bigAmount}>
               {money(stats.today.amountCents)}
             </Text>
-            <Text style={styles.muted}>
-              {stats.today.count} {stats.today.count === 1 ? 'payment' : 'payments'}
-            </Text>
+            <Text style={styles.muted}>{copy.home.payments(stats.today.count)}</Text>
             {error && <Text style={styles.inlineError}>{error}</Text>}
           </View>
 
           <Text weight="semibold" style={styles.section}>
-            Last 7 days
+            {copy.home.last7Days}
           </Text>
           <View style={styles.card}>
             <WeekChart days={stats.last7Days} />
           </View>
 
           <Text weight="semibold" style={styles.section}>
-            Dashboard
+            {copy.home.dashboard}
           </Text>
           <View style={styles.card}>
-            <DashboardRow dot={colors.green} label="Collected this week" value={money(stats.week.amountCents)} />
-            <DashboardRow dot={colors.blue} label="Cards" value={money(stats.byMethod.card)} />
-            <DashboardRow dot={colors.orange} label="Checks" value={money(stats.byMethod.check)} />
+            <DashboardRow
+              dot={colors.green}
+              label={copy.home.collectedThisWeek}
+              value={money(stats.week.amountCents)}
+            />
+            <DashboardRow dot={colors.blue} label={copy.home.cards} value={money(stats.byMethod.card)} />
+            <DashboardRow dot={colors.orange} label={copy.home.checks} value={money(stats.byMethod.check)} />
             <DashboardRow
               dot={colors.purple}
-              label="Success rate"
+              label={copy.home.successRate}
               value={stats.successRate === null ? '-' : `${Math.round(stats.successRate * 100)}%`}
             />
-            <DashboardRow dot={colors.yellow} label="Average payment" value={money(stats.avgTicketCents)} last />
+            <DashboardRow
+              dot={colors.yellow}
+              label={copy.home.averagePayment}
+              value={money(stats.avgTicketCents)}
+              last
+            />
           </View>
 
           <Text weight="semibold" style={styles.section}>
-            Latest payments
+            {copy.home.latestPayments}
           </Text>
           <View style={styles.card}>
             {stats.latest.length ? (
@@ -114,9 +122,9 @@ export default function Home() {
             ) : (
               <View style={styles.center}>
                 <Ionicons name="wallet-outline" size={40} color={colors.muted} />
-                <Text style={{ marginTop: 8 }}>No payments yet</Text>
+                <Text style={{ marginTop: 8 }}>{copy.home.noPayments}</Text>
                 <Pressable onPress={() => router.push('/add-payment')}>
-                  <Text style={{ color: colors.blue }}>+ Add a payment</Text>
+                  <Text style={{ color: colors.blue }}>{copy.home.addPayment}</Text>
                 </Pressable>
               </View>
             )}
@@ -136,7 +144,7 @@ function WeekChart({ days }: { days: Stats['last7Days'] }) {
   return (
     <View>
       <Text style={styles.muted}>
-        {selected === days.length - 1 ? 'Today' : weekday(day.date)}:{' '}
+        {selected === days.length - 1 ? copy.home.today : weekday(day.date)}:{' '}
         <Text weight="semibold">{money(day.amountCents)}</Text>
       </Text>
       <View style={styles.bars}>
@@ -182,7 +190,7 @@ function ErrorMessage({ message, onRetry }: { message: string; onRetry: () => vo
       <Text style={{ textAlign: 'center' }}>{message}</Text>
       <Pressable onPress={onRetry} style={{ marginTop: 8 }}>
         <Text weight="semibold" style={{ color: colors.blue }}>
-          Try again
+          {copy.common.tryAgain}
         </Text>
       </Pressable>
     </>

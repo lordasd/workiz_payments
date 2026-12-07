@@ -4,6 +4,7 @@ import { StatusBar } from 'expo-status-bar';
 import { Alert, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAuth } from '@/auth';
+import { copy } from '@/copy';
 import { colors, fonts } from '@/theme';
 
 const TAB_BAR_HEIGHT = 56;
@@ -20,9 +21,9 @@ export default function TabsLayout() {
   const insets = useSafeAreaInsets();
 
   const confirmLogout = () =>
-    Alert.alert('Log out?', 'You will need to log in again to collect payments.', [
-      { text: 'Cancel', style: 'cancel' },
-      { text: 'Log out', style: 'destructive', onPress: logout },
+    Alert.alert(copy.logout.title, copy.logout.message, [
+      { text: copy.common.cancel, style: 'cancel' },
+      { text: copy.logout.confirm, style: 'destructive', onPress: logout },
     ]);
 
   return (
@@ -50,15 +51,15 @@ export default function TabsLayout() {
         <Tabs.Screen
           name="index"
           options={{
-            title: 'Home',
-            headerTitle: 'Workiz Payments',
+            title: copy.tabs.home,
+            headerTitle: copy.tabs.homeTitle,
             tabBarIcon: tabIcon('home'),
           }}
         />
         <Tabs.Screen
           name="reports"
           options={{
-            title: 'Reports',
+            title: copy.tabs.reports,
             tabBarIcon: tabIcon('bar-chart'),
           }}
         />

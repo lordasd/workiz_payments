@@ -8,6 +8,7 @@ import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
 import { AuthProvider, useAuth } from '@/auth';
+import { copy } from '@/copy';
 import { colors, fonts } from '@/theme';
 
 SplashScreen.preventAutoHideAsync();
@@ -46,7 +47,7 @@ function RootNavigator({ fontsReady }: { fontsReady: boolean }) {
           options={{
             presentation: 'modal',
             headerShown: true,
-            title: 'Add payment',
+            title: copy.addPayment.title,
             headerStyle: { backgroundColor: colors.header },
             headerTintColor: colors.yellow,
             headerTitleStyle: { fontFamily: fonts.semibold },

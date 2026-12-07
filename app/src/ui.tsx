@@ -1,6 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Text as RNText, type TextProps, StyleSheet, View } from 'react-native';
 import type { Payment, Status } from './api';
+import { copy } from './copy';
 import { BRAND_NAMES, money, shortDate, time } from './format';
 import { colors, fonts } from './theme';
 
@@ -19,17 +20,16 @@ export function Text({ weight = 'regular', style, ...props }: TextProps & { weig
 }
 
 const STATUS = {
-  approved: { label: 'Approved', color: colors.green },
-  pending: { label: 'Pending', color: colors.orange },
-  declined: { label: 'Declined', color: colors.red },
-} satisfies Record<Status, { label: string; color: string }>;
+  approved: colors.green,
+  pending: colors.orange,
+  declined: colors.red,
+} satisfies Record<Status, string>;
 
 export function StatusPill({ status }: { status: Status }) {
-  const { label, color } = STATUS[status];
   return (
-    <View style={[styles.pill, { backgroundColor: color }]}>
+    <View style={[styles.pill, { backgroundColor: STATUS[status] }]}>
       <Text weight="medium" style={styles.pillText}>
-        {label}
+        {copy.payment.status[status]}
       </Text>
     </View>
   );
@@ -37,7 +37,7 @@ export function StatusPill({ status }: { status: Status }) {
 
 /** "Visa •••• 4242" or "Check #1042" */
 export const paymentSource = (p: Payment) =>
-  p.card ? `${BRAND_NAMES[p.card.brand]} •••• ${p.card.last4}` : `Check #${p.check?.checkNumber}`;
+  p.card ? `${BRAND_NAMES[p.card.brand]} •••• ${p.card.last4}` : copy.payment.check(p.check?.checkNumber ?? '');
 
 export function PaymentRow({ payment, showDate = false }: { payment: Payment; showDate?: boolean }) {
   const when = showDate ? `${shortDate(payment.createdAt)}, ${time(payment.createdAt)}` : time(payment.createdAt);

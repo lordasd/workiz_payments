@@ -11,6 +11,7 @@ import {
 } from 'react-native';
 import { ApiError } from '@/api';
 import { useAuth } from '@/auth';
+import { copy } from '@/copy';
 import { colors, fonts } from '@/theme';
 import { MAX_FONT_SCALE, Text } from '@/ui';
 
@@ -25,8 +26,8 @@ export default function Login() {
 
   const submit = async () => {
     const found: Record<string, string> = {};
-    if (!/^\S+@\S+\.\S+$/.test(email.trim())) found.email = 'Enter a valid email';
-    if (!password) found.password = 'Enter your password';
+    if (!/^\S+@\S+\.\S+$/.test(email.trim())) found.email = copy.login.invalidEmail;
+    if (!password) found.password = copy.login.missingPassword;
     setErrors(found);
     if (Object.keys(found).length) return;
 
@@ -47,33 +48,33 @@ export default function Login() {
         <StatusBar style="dark" />
         <View style={styles.logo}>
           <Text weight="bold" style={styles.logoText}>
-            PAYMENTS
+            {copy.login.logo}
           </Text>
         </View>
         <Text weight="semibold" style={styles.tagline}>
-          COLLECT PAYMENTS IN THE FIELD
+          {copy.login.tagline}
         </Text>
 
-        <Field label="Email" error={errors.email}>
+        <Field label={copy.login.email} error={errors.email}>
           <TextInput
             style={styles.input}
             maxFontSizeMultiplier={MAX_FONT_SCALE}
             value={email}
             onChangeText={setEmail}
-            placeholder="you@company.com"
+            placeholder={copy.login.emailPlaceholder}
             placeholderTextColor={colors.muted}
             autoCapitalize="none"
             autoComplete="email"
             keyboardType="email-address"
           />
         </Field>
-        <Field label="Password" error={errors.password}>
+        <Field label={copy.login.password} error={errors.password}>
           <TextInput
             style={styles.input}
             maxFontSizeMultiplier={MAX_FONT_SCALE}
             value={password}
             onChangeText={setPassword}
-            placeholder="Password"
+            placeholder={copy.login.password}
             placeholderTextColor={colors.muted}
             secureTextEntry
             onSubmitEditing={submit}
@@ -83,12 +84,13 @@ export default function Login() {
         {errors.form && <Text style={styles.formError}>{errors.form}</Text>}
 
         <Pressable style={[styles.button, busy && { opacity: 0.6 }]} onPress={submit} disabled={busy}>
-          {busy ? <ActivityIndicator color={colors.text} /> : <Text weight="semibold">Log in</Text>}
+          {busy ? <ActivityIndicator color={colors.text} /> : <Text weight="semibold">{copy.login.submit}</Text>}
         </Pressable>
 
         <Pressable onPress={() => (setEmail(DEMO.email), setPassword(DEMO.password))}>
           <Text style={styles.demo}>
-            Demo account: {DEMO.email} / {DEMO.password} <Text style={{ color: colors.blue }}>(tap to fill)</Text>
+            {copy.login.demo(DEMO.email, DEMO.password)}
+            <Text style={{ color: colors.blue }}>{copy.login.tapToFill}</Text>
           </Text>
         </Pressable>
       </ScrollView>

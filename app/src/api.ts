@@ -1,3 +1,5 @@
+import { copy } from './copy';
+
 // Talks to the NestJS API. The URL is fixed into the app at build time.
 const BASE_URL = process.env.EXPO_PUBLIC_API_URL ?? 'https://workizpayments-production.up.railway.app';
 
@@ -58,14 +60,14 @@ export async function api<T>(
       body: options.body === undefined ? undefined : JSON.stringify(options.body),
     });
   } catch {
-    throw new ApiError('No connection to the server. Check your internet and try again.', 0);
+    throw new ApiError(copy.common.noConnection, 0);
   }
 
   if (res.status === 204) return undefined as T;
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
     if (res.status === 401 && token) onUnauthorized(); // session expired or logged out elsewhere
-    const message = typeof data.message === 'string' ? data.message : 'Something went wrong, please try again.';
+    const message = typeof data.message === 'string' ? data.message : copy.common.somethingWrong;
     throw new ApiError(message, res.status, data.errors ?? {});
   }
   return data as T;

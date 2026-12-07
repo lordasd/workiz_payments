@@ -1,5 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { StyleSheet, View } from 'react-native';
+import { copy } from '@/copy';
 import { colors } from '@/theme';
 import { Text } from '@/ui';
 
@@ -9,7 +10,7 @@ export default function Reports() {
     <View style={styles.screen}>
       <Ionicons name="bar-chart-outline" size={48} color={colors.muted} />
       <Text weight="semibold" style={{ fontSize: 18 }}>
-        Reports are coming soon
+        {copy.reports.comingSoon}
       </Text>
     </View>
   );
