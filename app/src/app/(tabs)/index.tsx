@@ -7,7 +7,7 @@ import { useAuth } from '@/auth';
 import { copy } from '@/copy';
 import { money, time, timeZone, weekday } from '@/format';
 import { card, colors } from '@/theme';
-import { PaymentRow, Text } from '@/ui';
+import { ErrorMessage, PaymentRow, StatRow, Text } from '@/ui';
 
 export default function Home() {
   const { user } = useAuth();
@@ -78,7 +78,7 @@ export default function Home() {
             <Text weight="bold" style={styles.bigAmount}>
               {money(stats.today.amountCents)}
             </Text>
-            <Text style={styles.muted}>{copy.home.payments(stats.today.count)}</Text>
+            <Text style={styles.muted}>{copy.payment.count(stats.today.count)}</Text>
             {error && <Text style={styles.inlineError}>{error}</Text>}
           </View>
 
@@ -93,24 +93,15 @@ export default function Home() {
             {copy.home.dashboard}
           </Text>
           <View style={styles.card}>
-            <DashboardRow
-              dot={colors.green}
-              label={copy.home.collectedThisWeek}
-              value={money(stats.week.amountCents)}
-            />
-            <DashboardRow dot={colors.blue} label={copy.home.cards} value={money(stats.byMethod.card)} />
-            <DashboardRow dot={colors.orange} label={copy.home.checks} value={money(stats.byMethod.check)} />
-            <DashboardRow
+            <StatRow dot={colors.green} label={copy.home.collectedThisWeek} value={money(stats.week.amountCents)} />
+            <StatRow dot={colors.blue} label={copy.home.cards} value={money(stats.byMethod.card)} />
+            <StatRow dot={colors.orange} label={copy.home.checks} value={money(stats.byMethod.check)} />
+            <StatRow
               dot={colors.purple}
               label={copy.home.successRate}
               value={stats.successRate === null ? '-' : `${Math.round(stats.successRate * 100)}%`}
             />
-            <DashboardRow
-              dot={colors.yellow}
-              label={copy.home.averagePayment}
-              value={money(stats.avgTicketCents)}
-              last
-            />
+            <StatRow dot={colors.yellow} label={copy.home.averagePayment} value={money(stats.avgTicketCents)} last />
           </View>
 
           <Text weight="semibold" style={styles.section}>
@@ -172,31 +163,6 @@ function WeekChart({ days }: { days: Stats['last7Days'] }) {
   );
 }
 
-function DashboardRow({ dot, label, value, last }: { dot: string; label: string; value: string; last?: boolean }) {
-  return (
-    <View style={[styles.row, !last && styles.rowBorder]}>
-      <View style={[styles.dot, { backgroundColor: dot }]} />
-      <Text style={styles.rowLabel}>{label}</Text>
-      <Text weight="semibold" style={styles.rowValue}>
-        {value}
-      </Text>
-    </View>
-  );
-}
-
-function ErrorMessage({ message, onRetry }: { message: string; onRetry: () => void }) {
-  return (
-    <>
-      <Text style={styles.errorText}>{message}</Text>
-      <Pressable onPress={onRetry} style={styles.retry}>
-        <Text weight="semibold" style={styles.link}>
-          {copy.common.tryAgain}
-        </Text>
-      </Pressable>
-    </>
-  );
-}
-
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.bg },
   band: { backgroundColor: colors.header, paddingHorizontal: 20, paddingTop: 4, paddingBottom: 56 },
@@ -224,14 +190,7 @@ const styles = StyleSheet.create({
   barTrack: { flex: 1, width: '100%', justifyContent: 'flex-end' },
   bar: { width: '100%', borderRadius: 6 },
   barLabel: { fontSize: 11, marginTop: 6, color: colors.muted },
-  row: { flexDirection: 'row', alignItems: 'center', paddingVertical: 12, gap: 10 },
-  rowBorder: { borderBottomWidth: 1, borderBottomColor: colors.border },
-  dot: { width: 10, height: 10, borderRadius: 5 },
   content: { paddingBottom: 110 }, // room to scroll the last row above the + button
   empty: { marginTop: 8 },
   link: { color: colors.blue },
-  rowLabel: { flex: 1 },
-  rowValue: { flexShrink: 0 },
-  errorText: { textAlign: 'center' },
-  retry: { marginTop: 8 },
 });
