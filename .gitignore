@@ -21,3 +21,4 @@ ios/
 Thumbs.db
 .vscode/
 .idea/
+*.tsbuildinfo
