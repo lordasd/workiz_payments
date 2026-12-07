@@ -18,9 +18,14 @@ interface Report {
 const METHODS: Method[] = ['card', 'check'];
 const STATUSES: Status[] = ['approved', 'pending', 'declined'];
 
+/** 'all' for every date, a preset, or a custom range. */
+type DateFilter = 'all' | Preset | Range;
+const toRange = (dates: DateFilter) =>
+  dates === 'all' ? null : typeof dates === 'string' ? presetRange(dates) : dates;
+
 export default function Reports() {
   // A preset is turned into dates when loading, so "Today" stays right if the app is left open overnight.
-  const [dates, setDates] = useState<Preset | Range>('last7');
+  const [dates, setDates] = useState<DateFilter>('all');
   const [method, setMethod] = useState<Method | null>(null);
   const [status, setStatus] = useState<Status | null>(null);
   const [report, setReport] = useState<Report | null>(null);
@@ -30,14 +35,19 @@ export default function Reports() {
   const [calendarOpen, setCalendarOpen] = useState(false);
   const latestRequest = useRef(0);
 
-  const range = typeof dates === 'string' ? presetRange(dates) : dates;
+  const range = toRange(dates);
 
   const load = useCallback(async () => {
     const request = ++latestRequest.current; // when filters change quickly, only the newest answer is shown
-    const { from, to } = rangeQuery(typeof dates === 'string' ? presetRange(dates) : dates);
-    let query = `from=${from}&to=${to}`;
-    if (method) query += `&method=${method}`;
-    if (status) query += `&status=${status}`;
+    const range = toRange(dates);
+    const params: string[] = [];
+    if (range) {
+      const { from, to } = rangeQuery(range);
+      params.push(`from=${from}`, `to=${to}`);
+    }
+    if (method) params.push(`method=${method}`);
+    if (status) params.push(`status=${status}`);
+    const query = params.join('&');
 
     setLoading(true);
     try {
@@ -76,6 +86,7 @@ export default function Reports() {
     <>
       <View style={styles.card}>
         <FilterGroup label={copy.reports.date}>
+          <Chip label={copy.reports.all} selected={dates === 'all'} onPress={() => setDates('all')} />
           {PRESETS.map((preset) => (
             <Chip
               key={preset}
@@ -87,11 +98,13 @@ export default function Reports() {
           <Chip
             label={copy.reports.custom}
             icon="calendar-outline"
-            selected={typeof dates !== 'string'}
+            selected={typeof dates === 'object'}
             onPress={() => setCalendarOpen(true)}
           />
         </FilterGroup>
-        <Text style={styles.rangeText}>{copy.reports.range(shortDate(range.start), shortDate(range.end))}</Text>
+        <Text style={styles.rangeText}>
+          {range ? copy.reports.range(shortDate(range.start), shortDate(range.end)) : copy.reports.allDates}
+        </Text>
 
         <FilterGroup label={copy.reports.method}>
           <Chip label={copy.reports.all} selected={!method} onPress={() => setMethod(null)} />
@@ -172,7 +185,7 @@ export default function Reports() {
       />
       {calendarOpen && (
         <RangeCalendar
-          initial={range}
+          initial={range ?? presetRange('today')}
           onApply={(picked) => {
             setDates(picked);
             setCalendarOpen(false);

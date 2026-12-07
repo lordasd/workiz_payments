@@ -21,7 +21,7 @@ Each folder is an independent npm project: run commands inside it.
   - **Card:** scan with the camera or type it in. Brand is detected from the number; the Luhn check, expiry and CVV are validated.
   - **Check:** scan only. The routing number checksum is validated.
   - A result screen: approved, declined or pending.
-- **Reports:** filter by date (presets or a custom range in a calendar), method and status, with totals per status and the matching payments.
+- **Reports:** all payments by default, filterable by date (presets or a custom range in a calendar), method and status, with totals per status and the matching payments.
 - **Validation on both sides** with the same rules (`app/src/validation.ts`, `api/src/validation.ts`), each with its own tests.
 - Works with large phone font sizes (text grows up to 1.5x, forms scroll, chips wrap).
 
