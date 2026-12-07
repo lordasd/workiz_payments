@@ -122,7 +122,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: 28,
     paddingVertical: 8,
   },
-  logoText: { fontSize: 28, color: colors.header, letterSpacing: 1 },
+  // Android adds uneven padding around Poppins, which pushes the text up; turn it off to center it.
+  logoText: {
+    fontSize: 28,
+    color: colors.header,
+    letterSpacing: 1,
+    includeFontPadding: false,
+    textAlignVertical: 'center',
+  },
   tagline: {
     textAlign: 'center',
     letterSpacing: 1.5,
