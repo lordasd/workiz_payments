@@ -15,6 +15,8 @@ import { copy } from './copy';
 import { BRAND_NAMES, money, shortDate, time } from './format';
 import { colors, fonts } from './theme';
 
+type IconName = ComponentProps<typeof Ionicons>['name'];
+
 /** Largest text scale we allow: text still follows the phone's font size, up to a size the layout can take. */
 export const MAX_FONT_SCALE = 1.5;
 
@@ -68,7 +70,7 @@ export function Button({
   busy?: boolean;
   disabled?: boolean;
   secondary?: boolean;
-  icon?: ComponentProps<typeof Ionicons>['name'];
+  icon?: IconName;
 }) {
   return (
     <Pressable
@@ -109,7 +111,60 @@ export function ErrorBanner({ message, onRetry }: { message: string; onRetry?: (
   );
 }
 
-const STATUS = {
+/** A filter chip; blue when selected. */
+export function Chip({
+  label,
+  selected,
+  onPress,
+  icon,
+}: {
+  label: string;
+  selected: boolean;
+  onPress: () => void;
+  icon?: IconName;
+}) {
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityState={{ selected }}
+      style={[styles.chip, selected && styles.chipSelected]}>
+      {icon && <Ionicons name={icon} size={16} color={selected ? '#fff' : colors.text} />}
+      <Text weight="medium" style={selected ? styles.chipTextSelected : styles.chipText}>
+        {label}
+      </Text>
+    </Pressable>
+  );
+}
+
+/** A colored dot, a label and a value on the right: one line of a summary card. */
+export function StatRow({ dot, label, value, last }: { dot: string; label: string; value: string; last?: boolean }) {
+  return (
+    <View style={[styles.statRow, !last && styles.statBorder]}>
+      <View style={[styles.dot, { backgroundColor: dot }]} />
+      <Text style={styles.statLabel}>{label}</Text>
+      <Text weight="semibold" style={styles.statValue}>
+        {value}
+      </Text>
+    </View>
+  );
+}
+
+/** A failed load: the message with "Try again" underneath. */
+export function ErrorMessage({ message, onRetry }: { message: string; onRetry: () => void }) {
+  return (
+    <>
+      <Text style={styles.errorText}>{message}</Text>
+      <Pressable onPress={onRetry} style={styles.retry} hitSlop={8}>
+        <Text weight="semibold" style={styles.link}>
+          {copy.common.tryAgain}
+        </Text>
+      </Pressable>
+    </>
+  );
+}
+
+export const STATUS_COLORS = {
   approved: colors.green,
   pending: colors.orange,
   declined: colors.red,
@@ -117,7 +172,7 @@ const STATUS = {
 
 export function StatusPill({ status }: { status: Status }) {
   return (
-    <View style={[styles.pill, { backgroundColor: STATUS[status] }]}>
+    <View style={[styles.pill, { backgroundColor: STATUS_COLORS[status] }]}>
       <Text weight="medium" style={styles.pillText}>
         {copy.payment.status[status]}
       </Text>
@@ -210,4 +265,25 @@ const styles = StyleSheet.create({
   link: { color: colors.blue },
   rowText: { flex: 1 },
   rowEnd: { alignItems: 'flex-end', gap: 4, flexShrink: 0 },
+  chip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: '#fff',
+    borderRadius: 16,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+  },
+  chipSelected: { backgroundColor: colors.blue, borderColor: colors.blue },
+  chipText: { fontSize: 14 },
+  chipTextSelected: { fontSize: 14, color: '#fff' },
+  statRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 12, gap: 10 },
+  statBorder: { borderBottomWidth: 1, borderBottomColor: colors.border },
+  dot: { width: 10, height: 10, borderRadius: 5 },
+  statLabel: { flex: 1 },
+  statValue: { flexShrink: 0 },
+  errorText: { textAlign: 'center' },
+  retry: { marginTop: 8 },
 });

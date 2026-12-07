@@ -38,7 +38,6 @@ export const copy = {
     today: 'Today',
     updated: (time: string) => `Updated ${time}`,
     collected: 'Collected',
-    payments: (count: number) => (count === 1 ? '1 payment' : `${count} payments`),
     last7Days: 'Last 7 days',
     dashboard: 'Dashboard',
     collectedThisWeek: 'Collected this week',
@@ -51,7 +50,24 @@ export const copy = {
     addPayment: '+ Add a payment',
   },
   reports: {
-    comingSoon: 'Reports are coming soon',
+    date: 'Date',
+    method: 'Method',
+    status: 'Status',
+    presets: { today: 'Today', last7: '7 days', last30: '30 days', thisMonth: 'This month' },
+    custom: 'Custom',
+    range: (start: string, end: string) => (start === end ? start : `${start} – ${end}`),
+    all: 'All',
+    methods: { card: 'Card', check: 'Check' },
+    collected: 'Collected',
+    statusCount: (status: string, count: number) => `${status} (${count})`,
+    payments: 'Payments',
+    empty: 'No payments match these filters',
+    // Range calendar
+    pickEnd: 'Now tap the last day',
+    apply: 'Apply',
+    previousMonth: 'Previous month',
+    nextMonth: 'Next month',
+    weekdays: ['S', 'M', 'T', 'W', 'T', 'F', 'S'],
   },
   addPayment: {
     title: 'Add payment',
@@ -126,5 +142,6 @@ export const copy = {
   payment: {
     status: { approved: 'Approved', pending: 'Pending', declined: 'Declined' },
     check: (checkNumber: string) => `Check #${checkNumber}`,
+    count: (count: number) => (count === 1 ? '1 payment' : `${count} payments`),
   },
 };
