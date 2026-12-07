@@ -6,8 +6,8 @@ export default defineConfig({
   resolve: { tsconfigPaths: true },
   test: {
     globals: true,
+    env: { CHAOS: '0' },
     root: './',
     include: ['src/**/*.spec.ts'],
-    passWithNoTests: true,
   },
 });
