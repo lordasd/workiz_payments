@@ -44,7 +44,7 @@ export default function Home() {
   return (
     <ScrollView
       style={styles.screen}
-      contentContainerStyle={{ paddingBottom: 110 }}
+      contentContainerStyle={styles.content}
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} />}>
       <View style={styles.band}>
         <Text style={styles.greeting}>
@@ -122,9 +122,9 @@ export default function Home() {
             ) : (
               <View style={styles.center}>
                 <Ionicons name="wallet-outline" size={40} color={colors.muted} />
-                <Text style={{ marginTop: 8 }}>{copy.home.noPayments}</Text>
+                <Text style={styles.empty}>{copy.home.noPayments}</Text>
                 <Pressable onPress={() => router.push('/add-payment')}>
-                  <Text style={{ color: colors.blue }}>{copy.home.addPayment}</Text>
+                  <Text style={styles.link}>{copy.home.addPayment}</Text>
                 </Pressable>
               </View>
             )}
@@ -176,8 +176,8 @@ function DashboardRow({ dot, label, value, last }: { dot: string; label: string;
   return (
     <View style={[styles.row, !last && styles.rowBorder]}>
       <View style={[styles.dot, { backgroundColor: dot }]} />
-      <Text style={{ flex: 1 }}>{label}</Text>
-      <Text weight="semibold" style={{ flexShrink: 0 }}>
+      <Text style={styles.rowLabel}>{label}</Text>
+      <Text weight="semibold" style={styles.rowValue}>
         {value}
       </Text>
     </View>
@@ -187,9 +187,9 @@ function DashboardRow({ dot, label, value, last }: { dot: string; label: string;
 function ErrorMessage({ message, onRetry }: { message: string; onRetry: () => void }) {
   return (
     <>
-      <Text style={{ textAlign: 'center' }}>{message}</Text>
-      <Pressable onPress={onRetry} style={{ marginTop: 8 }}>
-        <Text weight="semibold" style={{ color: colors.blue }}>
+      <Text style={styles.errorText}>{message}</Text>
+      <Pressable onPress={onRetry} style={styles.retry}>
+        <Text weight="semibold" style={styles.link}>
           {copy.common.tryAgain}
         </Text>
       </Pressable>
@@ -227,4 +227,11 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', paddingVertical: 12, gap: 10 },
   rowBorder: { borderBottomWidth: 1, borderBottomColor: colors.border },
   dot: { width: 10, height: 10, borderRadius: 5 },
+  content: { paddingBottom: 110 }, // room to scroll the last row above the + button
+  empty: { marginTop: 8 },
+  link: { color: colors.blue },
+  rowLabel: { flex: 1 },
+  rowValue: { flexShrink: 0 },
+  errorText: { textAlign: 'center' },
+  retry: { marginTop: 8 },
 });
