@@ -76,6 +76,18 @@ describe('stats', () => {
     expect(s.today.amountCents).toBe(1000);
   });
 
+  it.each([
+    // 00:30 on Mar 9 in New York: Mar 8 was a 23-hour day (clocks went forward).
+    ['spring forward', '2026-03-09T04:30:00Z', '2026-03-03', '2026-03-09'],
+    // 23:30 on Nov 1 in New York: Nov 1 was a 25-hour day (clocks went back).
+    ['fall back', '2026-11-02T04:30:00Z', '2026-10-26', '2026-11-01'],
+  ])('lists 7 consecutive days across a daylight-saving change (%s)', (_, at, first, last) => {
+    const dates = stats([], [], 'America/New_York', Date.parse(at)).last7Days.map((d) => d.date);
+    expect(dates[0]).toBe(first);
+    expect(dates[6]).toBe(last);
+    expect(new Set(dates).size).toBe(7);
+  });
+
   it('handles no payments', () => {
     const s = stats([], [], 'UTC', now);
     expect(s.successRate).toBeNull();

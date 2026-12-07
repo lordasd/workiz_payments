@@ -62,8 +62,6 @@ export function totals(payments: Payment[]) {
   };
 }
 
-const DAY_MS = 24 * 60 * 60 * 1000;
-
 /** "YYYY-MM-DD" of a moment in the given time zone. */
 export function dayKey(time: number, tz: string): string {
   return new Intl.DateTimeFormat('en-CA', { timeZone: tz, dateStyle: 'short' }).format(time);
@@ -74,7 +72,12 @@ export function dayKey(time: number, tz: string): string {
  * "Collected" means not declined: approved cards plus pending checks.
  */
 export function stats(recent: Payment[], latest: Payment[], tz: string, now = Date.now()) {
-  const days = Array.from({ length: 7 }, (_, i) => dayKey(now - (6 - i) * DAY_MS, tz));
+  // Step back by calendar days from today's local date: subtracting 24h blocks would skip or repeat
+  // a day around daylight-saving changes, when a local day is 23 or 25 hours long.
+  const [year, month, day] = dayKey(now, tz).split('-').map(Number);
+  const days = Array.from({ length: 7 }, (_, i) =>
+    new Date(Date.UTC(year, month - 1, day - 6 + i)).toISOString().slice(0, 10),
+  );
   const inWeek = recent.filter((p) => days.includes(dayKey(Date.parse(p.createdAt), tz)));
   const collected = inWeek.filter((p) => p.status !== 'declined');
   const sum = (list: Payment[]) => list.reduce((s, p) => s + p.amountCents, 0);

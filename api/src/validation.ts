@@ -118,9 +118,12 @@ export const loginSchema = z.object({
 export const METHODS = ['card', 'check'] as const;
 export const STATUSES = ['approved', 'declined', 'pending'] as const;
 
+// Epoch ms, inclusive. An empty value ("?to=") means "not set", not 0 (January 1970).
+const epochMs = z.preprocess((v) => (v === '' ? undefined : v), z.coerce.number().int().optional());
+
 export const listQuerySchema = z.object({
-  from: z.coerce.number().int().optional(), // epoch ms, inclusive
-  to: z.coerce.number().int().optional(), // epoch ms, inclusive
+  from: epochMs,
+  to: epochMs,
   method: z.enum(METHODS).optional(),
   status: z.enum(STATUSES).optional(),
 });

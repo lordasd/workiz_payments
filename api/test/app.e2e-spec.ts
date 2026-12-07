@@ -144,6 +144,11 @@ describe('API (e2e)', () => {
       expect(all.body.items).toHaveLength(3);
     });
 
+    it('treats empty date filters as not set', async () => {
+      const res = await http().get('/payments?from=&to=').set(auth()).expect(200);
+      expect(res.body.items).toHaveLength(3);
+    });
+
     it('rejects invalid filters', async () => {
       await http().get('/payments?method=cash').set(auth()).expect(400);
     });
