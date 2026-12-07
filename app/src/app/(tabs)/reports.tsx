@@ -1,0 +1,20 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { StyleSheet, View } from 'react-native';
+import { colors } from '@/theme';
+import { Text } from '@/ui';
+
+// Placeholder: payment reports with filters and totals come in the next PRs.
+export default function Reports() {
+  return (
+    <View style={styles.screen}>
+      <Ionicons name="bar-chart-outline" size={48} color={colors.muted} />
+      <Text weight="semibold" style={{ fontSize: 18 }}>
+        Reports are coming soon
+      </Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, backgroundColor: colors.bg, alignItems: 'center', justifyContent: 'center', gap: 8 },
+});
