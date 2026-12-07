@@ -45,12 +45,11 @@ export function toPayment(input: CreatePayment, now = new Date()): Payment {
   };
 }
 
-type Bucket = { count: number; amountCents: number };
-
 export function totals(payments: Payment[]) {
+  // One { count, amountCents } per status, all starting at zero.
   const byStatus = Object.fromEntries(STATUSES.map((s) => [s, { count: 0, amountCents: 0 }])) as Record<
     Status,
-    Bucket
+    { count: number; amountCents: number }
   >;
   for (const p of payments) {
     byStatus[p.status].count++;

@@ -7,7 +7,8 @@ import type { CreatePayment, ListQuery } from '../validation.js';
 import { type Payment, stats, toPayment, totals } from './payment.js';
 
 const IDEMPOTENCY_TTL_SECONDS = 24 * 60 * 60;
-const WEEK_MS = 8 * 24 * 60 * 60 * 1000; // a day of slack covers every time zone
+// The chart covers 7 local calendar days; 8 days of payments always include them, even on a daylight-saving day.
+const STATS_LOOKBACK_MS = 8 * 24 * 60 * 60 * 1000;
 // Fingerprints are keyed so a stored hash can't be brute-forced back into a card number.
 const SECRET = process.env.HASH_SECRET ?? 'dev-only-secret';
 
@@ -68,7 +69,7 @@ export class PaymentsService {
   async stats(tz: string) {
     const now = Date.now();
     const [recentIds, latestIds] = await Promise.all([
-      this.redis.zrangebyscore('payments', now - WEEK_MS, '+inf'),
+      this.redis.zrangebyscore('payments', now - STATS_LOOKBACK_MS, '+inf'),
       this.redis.zrevrange('payments', 0, 4),
     ]);
     const [recent, latest] = await Promise.all([this.load(recentIds), this.load(latestIds)]);
