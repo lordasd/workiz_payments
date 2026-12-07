@@ -40,7 +40,7 @@ export class PaymentsService {
     if (!claimed) return this.replay(idemKey, fingerprint);
 
     try {
-      maybeFail('before saving');
+      maybeFail(); // before saving: nothing was charged
       const results = await this.redis
         .multi()
         .set(`payment:${id}`, JSON.stringify(payment))
@@ -55,7 +55,7 @@ export class PaymentsService {
       if (!current || !JSON.parse(current).paymentId) await this.redis.del(idemKey);
       throw error;
     }
-    maybeFail('after saving'); // the client retries and gets this same payment back
+    maybeFail(); // after saving: the client retries and gets this same payment back
     return { payment, replayed: false };
   }
 
