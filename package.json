@@ -2,8 +2,9 @@
   "name": "workiz-payments",
   "private": true,
   "workspaces": [
-    "packages/*",
-    "apps/*"
+    "shared",
+    "api",
+    "app"
   ],
   "overrides": {
     "react": "19.3.0"
@@ -13,8 +14,8 @@
   },
   "scripts": {
     "build:shared": "npm run build -w @workiz/shared",
-    "build:server": "npm run build:shared && npm run build -w @workiz/server",
-    "start:server": "npm run start:prod -w @workiz/server",
-    "test": "npm run build:shared && npm test -w @workiz/shared && npm test -w @workiz/server && npm run test:e2e -w @workiz/server"
+    "build:api": "npm run build:shared && npm run build -w @workiz/api",
+    "start:api": "npm run start:prod -w @workiz/api",
+    "test": "npm run build:shared && npm test -w @workiz/shared && npm test -w @workiz/api && npm run test:e2e -w @workiz/api"
   }
 }
