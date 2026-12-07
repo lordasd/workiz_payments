@@ -4,6 +4,7 @@ A React Native (Expo) app that field technicians use to collect payments (card o
 
 - `app`: Expo app (TypeScript, Expo Router)
 - `api`: NestJS API (TypeScript, Redis)
-- `shared`: validation schemas and types used by both
+
+Each folder is an independent npm project with its own dependencies.
 
 Setup, architecture and deployment docs will be added as the project is built.
