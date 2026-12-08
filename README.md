@@ -2,7 +2,7 @@
 
 A mobile app a field technician uses to collect a payment on the job (card or check), backed by an API that stores payments in Redis.
 
-- **Android APK:** [download from EAS](https://expo.dev/accounts/lordiasd/projects/workiz-payments/builds/448be071-88e5-4809-ac31-58bc35c0eb4f) (open the link on the phone, or scan its QR code)
+- **Android APK:** [download from EAS](https://expo.dev/accounts/lordiasd/projects/workiz-payments/builds/b971b1cb-767f-4c62-9d38-3cfd719be302) (open the link on the phone, or scan its QR code)
 - **Live API:** https://workizpayments-production.up.railway.app (`/health` answers without login)
 - **Demo login:** `tech@workiz.com` / `Workiz123!`
 
@@ -15,7 +15,7 @@ Each folder is an independent npm project: run commands inside it.
 
 ## Features
 
-- **Login** with a session that survives app restarts (token in the phone's secure storage, session in Redis for 7 days).
+- **Login** with a session that survives app restarts (token in the phone's secure storage, session in Redis for 7 days). A "Use demo account" link fills in the demo credentials.
 - **Home:** collected today and this week, a 7-day chart, and the latest payments.
 - **Add payment**
   - **Card:** scan with the camera or type it in. Brand is detected from the number; the Luhn check, expiry and CVV are validated.
