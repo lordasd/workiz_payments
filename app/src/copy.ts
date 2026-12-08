@@ -18,8 +18,7 @@ export const copy = {
     submit: 'Log in',
     invalidEmail: 'Enter a valid email',
     missingPassword: 'Enter your password',
-    demo: (email: string, password: string) => `Demo account: ${email} / ${password} `,
-    tapToFill: '(tap to fill)',
+    useDemo: 'Use demo account',
   },
   logout: {
     title: 'Log out?',

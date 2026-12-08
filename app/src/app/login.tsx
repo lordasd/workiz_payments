@@ -73,10 +73,10 @@ export default function Login() {
 
         <Button title={copy.login.submit} onPress={submit} busy={busy} />
 
-        <Pressable onPress={() => (setEmail(DEMO.email), setPassword(DEMO.password))}>
-          <Text style={styles.demo}>
-            {copy.login.demo(DEMO.email, DEMO.password)}
-            <Text style={styles.link}>{copy.login.tapToFill}</Text>
+        {/* Fills both fields with the assignment's demo credentials. */}
+        <Pressable onPress={() => (setEmail(DEMO.email), setPassword(DEMO.password))} hitSlop={8} style={styles.demo}>
+          <Text weight="medium" style={styles.link}>
+            {copy.login.useDemo}
           </Text>
         </Pressable>
       </ScrollView>
@@ -111,11 +111,6 @@ const styles = StyleSheet.create({
     marginBottom: 40,
   },
   formError: { color: colors.red, textAlign: 'center', marginBottom: 12 },
-  demo: {
-    color: colors.muted,
-    fontSize: 12,
-    textAlign: 'center',
-    marginTop: 20,
-  },
-  link: { color: colors.blue },
+  demo: { alignSelf: 'center', marginTop: 20 },
+  link: { color: colors.blue, fontSize: 14 },
 });
