@@ -56,6 +56,7 @@ export const copy = {
     presets: { today: 'Today', last7: '7 days', last30: '30 days', thisMonth: 'This month' },
     custom: 'Custom',
     range: (start: string, end: string) => (start === end ? start : `${start} – ${end}`),
+    allDates: 'All dates',
     all: 'All',
     methods: { card: 'Card', check: 'Check' },
     collected: 'Collected',
