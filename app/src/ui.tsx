@@ -212,8 +212,9 @@ export function PaymentRow({ payment, showDate = false }: { payment: Payment; sh
 }
 
 const styles = StyleSheet.create({
-  pill: { borderRadius: 6, paddingHorizontal: 8, paddingVertical: 1 },
-  pillText: { color: '#fff', fontSize: 11 },
+  pill: { borderRadius: 6, paddingHorizontal: 8, paddingVertical: 2 },
+  // Android adds uneven space above and below Poppins; without it the text sits in the middle.
+  pillText: { color: '#fff', fontSize: 11, includeFontPadding: false, textAlignVertical: 'center' },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 10 },
   icon: {
     width: 40,
